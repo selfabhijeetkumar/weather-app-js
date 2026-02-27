@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Vanilla JavaScript</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Weather App</h1>
+            <p class="subtitle">Check the weather in your city</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section" aria-label="Search for weather">
+            <form id="search-form" class="search-form" role="search">
+                <div class="search-input-wrapper">
+                    <input 
+                        type="text" 
+                        id="city-input" 
+                        name="city"
+                        placeholder="Enter city name..." 
+                        aria-label="City name"
+                        autocomplete="off"
+                        required
+                    >
+                    <button 
+                        type="submit" 
+                        id="search-btn"
+                        aria-label="Search weather"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span>Search</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading-container" role="status" aria-live="polite">
+            <div class="loading-spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error-message" class="error-container" role="alert" aria-live="assertive">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <p id="error-text"></p>
+        </div>
+
+        <!-- Weather Display Section -->
+        <section id="weather-display" class="weather-section" aria-label="Weather information">
+            <!-- Weather Card -->
+            <div class="weather-card">
+                <div class="weather-main">
+                    <div class="weather-info">
+                        <h2 id="city-name" class="city-name">--</h2>
+                        <p id="weather-condition" class="condition">--</p>
+                    </div>
+                    <div class="weather-icon">
+                        <img id="weather-icon" src="" alt="Weather icon" hidden>
+                    </div>
+                </div>
+                
+                <div class="temperature-container">
+                    <span id="temperature" class="temperature">--</span>
+                    <span class="unit">°C</span>
+                </div>
+
+                <!-- Weather Details Grid -->
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        <div class="detail-content">
+                            <span class="detail-label">Humidity</span>
+                            <span id="humidity" class="detail-value">--%</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                        </svg>
+                        <div class="detail-content">
+                            <span class="detail-label">Wind Speed</span>
+                            <span id="wind-speed" class="detail-value">-- m/s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Searches Section -->
+        <section class="recent-section" aria-label="Recent searches">
+            <h3 class="recent-title">Recent Searches</h3>
+            <ul id="recent-list" class="recent-list" role="list">
+                <!-- Recent cities will be inserted here by JavaScript -->
+            </ul>
+            <p id="no-recent" class="no-recent">No recent searches</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Powered by <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a></p>
+            <!-- Optional: Theme toggle placeholder -->
+            <!-- <button id="theme-toggle" class="theme-toggle">Toggle Theme</button> -->
+        </footer>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
